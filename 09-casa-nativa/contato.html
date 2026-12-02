@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato | Casa Nativa</title>
+<meta name="description" content="Consulte disponibilidade na Casa Nativa, em Trancoso. Fale com a nossa equipe por WhatsApp ou pelo formulário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="site-header header--solid" id="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Casa Nativa — início">
+      <span class="brand-sun" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="18" cy="15" r="6"/><path d="M18 3v4M18 23v4M6 15h4M26 15h4M9.5 6.5l2.8 2.8M23.7 20.7l2.8 2.8M26.5 6.5l-2.8 2.8M12.3 20.7l-2.8 2.8"/><path d="M4 31h28"/></svg></span>
+      <span class="brand-name">casa nativa<small>trancoso · bahia</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="a-casa.html">A Casa</a>
+      <a href="acomodacoes.html">Acomodações</a>
+      <a href="index.html#experiencias">Experiências</a>
+      <a href="contato.html" class="is-active">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="contato.html">Reservar <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Início</a><i>/</i><span>Contato</span></div>
+    <div class="page-hero-grid">
+      <div>
+        <span class="label">Reservas &amp; dúvidas</span>
+        <h1>Vamos combinar<br>a sua <em>pausa.</em></h1>
+      </div>
+      <p>Conte as datas, o número de hóspedes e o que você procura. Respondemos pessoalmente, em até um dia útil, com a acomodação certa para o seu momento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-page" style="padding-top:clamp(50px,7vw,90px)">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <h2>Fale com<br><em>a casa.</em></h2>
+      <p>Estamos em Trancoso, na Bahia. A recepção funciona por WhatsApp todos os dias, das 8h às 21h.</p>
+
+      <ul class="contact-list">
+        <li><span>Endereço</span>Estrada da Praia dos Nativos, 000<br>Trancoso · Porto Seguro — BA</li>
+        <li><span>WhatsApp</span><a href="https://wa.me/5573999999999" target="_blank" rel="noopener">+55 73 99999-9999</a></li>
+        <li><span>E-mail</span><a href="mailto:oi@casanativa.com.br">oi@casanativa.com.br</a></li>
+        <li><span>Check-in</span>a partir das 14h</li>
+        <li><span>Check-out</span>até as 12h</li>
+        <li><span>Instagram</span><a href="https://instagram.com" target="_blank" rel="noopener">@casanativa ↗</a></li>
+      </ul>
+
+      <div class="faq-simple">
+        <details open>
+          <summary>Qual é o mínimo de noites?</summary>
+          <p>Duas noites em baixa temporada e três noites em feriados e alta temporada. Para pacotes de longa estadia, fale com a gente.</p>
+        </details>
+        <details>
+          <summary>O café da manhã está incluso?</summary>
+          <p>Sim, todas as tarifas incluem café da manhã preparado na hora, com frutas, pães, bolos e pratos quentes da cozinha.</p>
+        </details>
+        <details>
+          <summary>Como chegar de Porto Seguro?</summary>
+          <p>A Casa Nativa fica a cerca de 1h20 do aeroporto de Porto Seguro. Podemos organizar transfer privativo — avise com antecedência.</p>
+        </details>
+        <details>
+          <summary>O hotel recebe crianças?</summary>
+          <p>Sim, em algumas acomodações. A Casa da Mata e as villas são as mais confortáveis para famílias. Conte as idades no formulário.</p>
+        </details>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="form-row">
+        <label>Seu nome<input type="text" name="nome" placeholder="Nome completo" required></label>
+        <label>Telefone<input type="tel" name="telefone" placeholder="(11) 90000-0000"></label>
+      </div>
+      <label>E-mail<input type="email" name="email" placeholder="voce@email.com" required></label>
+      <div class="form-row">
+        <label>Chegada<input type="date" name="chegada"></label>
+        <label>Saída<input type="date" name="saida"></label>
+      </div>
+      <div class="form-row">
+        <label>Hóspedes
+          <select name="hospedes" required>
+            <option value="">Selecione</option>
+            <option>1 hóspede</option>
+            <option>2 hóspedes</option>
+            <option>3 hóspedes</option>
+            <option>4 hóspedes</option>
+            <option>5 ou mais</option>
+          </select>
+        </label>
+        <label>Acomodação
+          <select name="acomodacao" required>
+            <option value="">Ainda não sei</option>
+            <option>Suíte Jardim</option>
+            <option>Suíte Mar</option>
+            <option>Villa Piscina</option>
+            <option>Casa da Mata</option>
+            <option>Suíte Ateliê</option>
+            <option>Villa Horizonte</option>
+          </select>
+        </label>
+      </div>
+      <label>Conte um pouco
+        <textarea name="mensagem" rows="4" placeholder="Ocasião, preferências, dúvidas..."></textarea>
+      </label>
+      <button type="submit" class="btn btn-forest" style="width:100%">Enviar pelo WhatsApp <span>→</span></button>
+      <p class="form-note" id="formNote">Ao enviar, abriremos o WhatsApp com sua mensagem já preenchida.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-sun" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="18" cy="15" r="6"/><path d="M18 3v4M18 23v4M6 15h4M26 15h4M9.5 6.5l2.8 2.8M23.7 20.7l2.8 2.8M26.5 6.5l-2.8 2.8M12.3 20.7l-2.8 2.8"/><path d="M4 31h28"/></svg></span>
+        <span class="brand-name">casa nativa<small>trancoso · bahia</small></span>
+      </a>
+      <p>Uma casa à beira-mar para quem entende que descansar também é uma forma de viajar.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Navegar</span>
+      <a href="index.html">Início</a>
+      <a href="a-casa.html">A Casa</a>
+      <a href="acomodacoes.html">Acomodações</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Onde estamos</span>
+      <p>Estrada da Praia dos Nativos, 000<br>Trancoso · Porto Seguro — BA</p>
+      <p>+55 73 99999-9999<br>oi@casanativa.com.br</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Horários</span>
+      <p>Check-in 14h · Check-out 12h</p>
+      <p>Recepção por WhatsApp<br>todos os dias, 8h às 21h</p>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Casa Nativa. Todos os direitos reservados.</p>
+    <p>Projeto demonstrativo · imagens ilustrativas</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

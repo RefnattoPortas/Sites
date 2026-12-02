@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateliê Norte | Arquitetura que nasce do lugar</title>
+<meta name="description" content="Escritório de arquitetura e interiores. Projetos residenciais e comerciais com atenção ao lugar, à luz e às pessoas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <span class="brand-name">Ateliê Norte</span>
+      <span class="brand-sub">arquitetura &amp; interiores</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#projetos">Projetos</a>
+      <a href="#atelie">Ateliê</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato" class="nav-contact">Contato <span>↗</span></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-media">
+    <img src="../assets/hero-arquitetura.jpg" alt="Casa contemporânea iluminada ao entardecer">
+  </div>
+  <div class="container hero-content">
+    <div class="hero-meta">
+      <span>Est. 2009</span>
+      <span>São Paulo · Brasil</span>
+    </div>
+    <h1>Arquitetura que<br><em>nasce do lugar.</em></h1>
+    <div class="hero-bottom">
+      <p>Projetamos espaços que dialogam com a luz, o clima e a maneira de viver de quem os habita.</p>
+      <a href="#projetos" class="scroll-cue"><span class="line"></span> Ver projetos</a>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="container manifesto-grid">
+    <span class="label reveal">01 — Manifesto</span>
+    <div class="manifesto-text reveal">
+      <p class="statement">Não acreditamos em projetos genéricos. Cada casa começa por uma escuta atenta — do terreno, da cidade e, sobretudo, das pessoas.</p>
+      <p class="manifesto-sub">Trabalhamos com poucos projetos por ano para garantir presença em todas as etapas, do primeiro esboço à última luminária.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projetos">
+  <div class="container">
+    <div class="projects-head reveal">
+      <span class="label">02 — Projetos selecionados</span>
+      <p>Uma seleção de residências e espaços comerciais concluídos nos últimos anos.</p>
+    </div>
+    <div class="project-list">
+      <a href="#contato" class="project-row reveal" data-img="../assets/hero-arquitetura.jpg">
+        <span class="p-num">01</span>
+        <span class="p-name">Casa Serra</span>
+        <span class="p-meta">Residencial · Campos do Jordão</span>
+        <span class="p-year">2025</span>
+        <span class="p-arrow">↗</span>
+      </a>
+      <a href="#contato" class="project-row reveal" data-img="../assets/about-arquitetura.jpg">
+        <span class="p-num">02</span>
+        <span class="p-name">Apartamento Horizonte</span>
+        <span class="p-meta">Interiores · São Paulo</span>
+        <span class="p-year">2024</span>
+        <span class="p-arrow">↗</span>
+      </a>
+      <a href="#contato" class="project-row reveal" data-img="../assets/extra-arquitetura.jpg">
+        <span class="p-num">03</span>
+        <span class="p-name">Casa Pátio</span>
+        <span class="p-meta">Residencial · Bragança Paulista</span>
+        <span class="p-year">2024</span>
+        <span class="p-arrow">↗</span>
+      </a>
+      <a href="#contato" class="project-row reveal" data-img="../assets/hero-arquitetura.jpg">
+        <span class="p-num">04</span>
+        <span class="p-name">Galeria Norte</span>
+        <span class="p-meta">Comercial · Vila Madalena</span>
+        <span class="p-year">2023</span>
+        <span class="p-arrow">↗</span>
+      </a>
+      <a href="#contato" class="project-row reveal" data-img="../assets/about-arquitetura.jpg">
+        <span class="p-num">05</span>
+        <span class="p-name">Refúgio Mantiqueira</span>
+        <span class="p-meta">Residencial · Sapucaí-Mirim</span>
+        <span class="p-year">2022</span>
+        <span class="p-arrow">↗</span>
+      </a>
+    </div>
+    <div class="project-preview" id="projectPreview" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container featured-grid">
+    <figure class="featured-a reveal">
+      <img src="../assets/about-arquitetura.jpg" alt="Sala de estar com madeira e luz natural">
+      <figcaption>Casa Pátio · sala de estar, 2024</figcaption>
+    </figure>
+    <figure class="featured-b reveal">
+      <img src="../assets/extra-arquitetura.jpg" alt="Fachada de residência com piscina">
+      <figcaption>Residência Serra · fachada sul, 2025</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="atelie" id="atelie">
+  <div class="container atelie-grid">
+    <div class="atelie-left reveal">
+      <span class="label">03 — O ateliê</span>
+      <h2>Poucos projetos.<br>Muita atenção.</h2>
+    </div>
+    <div class="atelie-right reveal">
+      <p>Fundado em 2009 por Marina Prado e João Resende, o Ateliê Norte reúne arquitetos, designers e um time de obra que acompanha cada detalhe de perto.</p>
+      <p>Nossa produção é intencionalmente enxuta: no máximo seis projetos por ano. É assim que garantimos que a ideia inicial não se perca no caminho — e que o resultado seja exatamente o que foi desenhado.</p>
+      <div class="atelie-stats">
+        <div><strong>16</strong><span>anos de prática</span></div>
+        <div><strong>68</strong><span>projetos entregues</span></div>
+        <div><strong>6</strong><span>projetos por ano</span></div>
+        <div><strong>12</strong><span>prêmios e menções</span></div>
+      </div>
+      <a href="#contato" class="text-link">Conheça nossa equipe <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="processo">
+  <div class="container">
+    <div class="process-head reveal">
+      <span class="label">04 — Processo</span>
+      <h2>Do primeiro traço<br>à entrega das chaves.</h2>
+    </div>
+    <div class="process-grid">
+      <article class="process-step reveal">
+        <span class="ps-num">I</span>
+        <h3>Escuta</h3>
+        <p>Visita ao terreno, conversas sem pressa e um briefing que vai além do programa de necessidades.</p>
+        <span class="ps-time">2–3 semanas</span>
+      </article>
+      <article class="process-step reveal">
+        <span class="ps-num">II</span>
+        <h3>Conceito</h3>
+        <p>Estudos de implantação, maquetes e imagens que traduzem a atmosfera do futuro espaço.</p>
+        <span class="ps-time">4–6 semanas</span>
+      </article>
+      <article class="process-step reveal">
+        <span class="ps-num">III</span>
+        <h3>Desenvolvimento</h3>
+        <p>Projeto executivo completo, detalhamento e compatibilização com todos os fornecedores.</p>
+        <span class="ps-time">8–12 semanas</span>
+      </article>
+      <article class="process-step reveal">
+        <span class="ps-num">IV</span>
+        <h3>Obra</h3>
+        <p>Acompanhamento semanal, visitas técnicas e curadoria de acabamentos e mobiliário.</p>
+        <span class="ps-time">Conforme cronograma</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="press">
+  <div class="container press-inner">
+    <span class="label">Na imprensa</span>
+    <div class="press-logos">
+      <span>Casa Vogue</span><span>AD Brasil</span><span>ArchDaily</span><span>Elle Decor</span><span>Folha</span>
+    </div>
+    <blockquote class="press-quote reveal">
+      <p>“Um dos escritórios que melhor traduz a relação entre arquitetura contemporânea e paisagem brasileira.”</p>
+      <cite>— ArchDaily, 2025</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container contact-grid">
+    <div class="contact-left reveal">
+      <span class="label">05 — Contato</span>
+      <h2>Vamos construir<br><em>juntos?</em></h2>
+      <p>Conte um pouco sobre o seu terreno, o seu imóvel ou a sua ideia. Respondemos pessoalmente em até dois dias úteis.</p>
+      <div class="contact-details">
+        <a href="mailto:estudio@atelienorte.com.br">estudio@atelienorte.com.br</a>
+        <a href="tel:+5511987654321">+55 11 98765-4321</a>
+        <p>Rua Harmonia, 512 · Vila Madalena<br>São Paulo · SP</p>
+      </div>
+      <div class="social-row">
+        <a href="#">Instagram ↗</a><a href="#">Behance ↗</a><a href="#">Pinterest ↗</a>
+      </div>
+    </div>
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Nome completo" required></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="voce@email.com" required></div>
+      <div class="field"><label for="tipo">Tipo de projeto</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Selecione</option>
+          <option>Residência nova</option>
+          <option>Reforma / interiores</option>
+          <option>Espaço comercial</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">Sobre o projeto</label><textarea id="msg" name="msg" rows="3" placeholder="Localização, metragem, prazo desejado…" required></textarea></div>
+      <button type="submit" class="btn-submit">Enviar mensagem <span>↗</span></button>
+      <p class="form-note" id="formNote">Seus dados são usados apenas para responder a este contato.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a href="#" class="footer-logo">Ateliê Norte</a>
+    <p>Arquitetura com atenção ao lugar, à luz e às pessoas.</p>
+    <a href="#" class="back-top">Voltar ao topo ↑</a>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> Ateliê Norte Arquitetura</span>
+    <div><a href="#">CAU 000000</a><a href="#">Privacidade</a><a href="#">Créditos</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

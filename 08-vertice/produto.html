@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto | Vértice Superfícies &amp; Metais</title>
+<meta name="description" content="Ficha técnica, acabamentos e aplicações das peças Vértice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="site-header header--solid" id="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Vértice — início">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 27 16 4l12 23"/><path d="M9.5 18h13"/></svg></span>
+      <span class="brand-name">Vértice<small>superfícies &amp; metais</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="colecao.html" class="is-active">Coleção</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-wa" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="productPage">
+
+<section class="product-page">
+  <div class="container">
+    <div class="breadcrumb" style="display:flex;align-items:center;gap:9px;font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);margin-bottom:34px">
+      <a href="index.html">Início</a><i style="font-style:normal;color:var(--gold)">/</i>
+      <a href="colecao.html">Coleção</a><i style="font-style:normal;color:var(--gold)">/</i>
+      <span id="productCrumb">Perfil S450</span>
+    </div>
+
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+        <div class="gallery-main">
+          <img id="galleryMainImg" src="../assets/produto-perfil.jpg" alt="Perfil S450">
+          <button type="button" class="gallery-zoom" id="galleryZoom" aria-label="Ampliar imagem">↗</button>
+        </div>
+      </div>
+
+      <div class="product-detail">
+        <span class="label" id="productCat">Perfis</span>
+        <h1 id="productName">Perfil S450</h1>
+        <span class="product-code" id="productCode">VF·450 · anodizado natural</span>
+        <p id="productDesc">Perfil estrutural de alumínio para portas e painéis de grande vão. A seção reforçada mantém o esquadro mesmo com uso intenso, enquanto a borda fina preserva a leveza visual do conjunto.</p>
+
+        <div class="finishes">
+          <span>Acabamentos</span>
+          <div class="finish-list" id="productFinishes"></div>
+        </div>
+
+        <span class="spec-title">Ficha técnica</span>
+        <ul class="spec-list" id="productSpecs"></ul>
+
+        <div class="product-actions">
+          <a class="btn btn-dark" id="productWa" href="https://wa.me/5511999999999" target="_blank" rel="noopener">Solicitar amostra <span>→</span></a>
+          <a class="btn btn-outline-dark" href="contato.html">Falar com a curadoria</a>
+        </div>
+
+        <p class="product-note">Amostras físicas disponíveis no showroom. Para projetos fora de São Paulo, enviamos um kit de acabamentos com frete calculado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="applications">
+  <div class="container">
+    <span class="label">Aplicações</span>
+    <h2 style="font-size:clamp(2.2rem,3.8vw,3.4rem)">A peça no <em>ambiente.</em></h2>
+    <div class="applications-grid">
+      <figure><img src="../assets/produto-ambiente.jpg" alt="Aplicação de perfil em ambiente residencial" loading="lazy"></figure>
+      <figure><img src="../assets/projeto-catalogo.jpg" alt="Aplicação em projeto de arquitetura" loading="lazy"></figure>
+      <figure><img src="../assets/produto-mobiliario.jpg" alt="Aplicação em marcenaria de alto padrão" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="related">
+  <div class="container">
+    <div class="related-head">
+      <div>
+        <span class="label">Continue explorando</span>
+        <h2>Combina com <em>esta peça.</em></h2>
+      </div>
+      <a href="colecao.html" class="link-arrow">Ver toda a coleção <span>→</span></a>
+    </div>
+    <div class="product-row" id="relatedGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 27 16 4l12 23"/><path d="M9.5 18h13"/></svg></span>
+        <span class="brand-name">Vértice<small>superfícies &amp; metais</small></span>
+      </a>
+      <p>Curadoria de superfícies, metais e vidros para projetos que não aceitam o quase.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Navegação</span>
+      <a href="index.html">Início</a>
+      <a href="colecao.html">Coleção</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Showroom</span>
+      <p>Rua Harmonia, 000<br>Vila Madalena · São Paulo — SP</p>
+      <p>Segunda a sexta, 9h às 18h<br>Sábado, com agendamento</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Contato</span>
+      <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">+55 11 99999-9999</a>
+      <a href="mailto:contato@vertice.com.br">contato@vertice.com.br</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Vértice Superfícies &amp; Metais. Todos os direitos reservados.</p>
+    <p>Projeto demonstrativo · imagens ilustrativas</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" class="lightbox-close" aria-label="Fechar imagem">✕</button>
+  <img id="lightboxImg" src="" alt="Imagem ampliada">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

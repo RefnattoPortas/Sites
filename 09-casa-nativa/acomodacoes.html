@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acomodações | Casa Nativa</title>
+<meta name="description" content="Suítes, villas e casas da Casa Nativa em Trancoso. Seis acomodações entre o jardim e o mar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="site-header header--solid" id="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Casa Nativa — início">
+      <span class="brand-sun" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="18" cy="15" r="6"/><path d="M18 3v4M18 23v4M6 15h4M26 15h4M9.5 6.5l2.8 2.8M23.7 20.7l2.8 2.8M26.5 6.5l-2.8 2.8M12.3 20.7l-2.8 2.8"/><path d="M4 31h28"/></svg></span>
+      <span class="brand-name">casa nativa<small>trancoso · bahia</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="a-casa.html">A Casa</a>
+      <a href="acomodacoes.html" class="is-active">Acomodações</a>
+      <a href="index.html#experiencias">Experiências</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="contato.html">Reservar <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Início</a><i>/</i><span>Acomodações</span></div>
+    <div class="page-hero-grid">
+      <div>
+        <span class="label">Onde ficar</span>
+        <h1>Escolha onde<br>o tempo <em>para.</em></h1>
+      </div>
+      <p>Três categorias, seis acomodações. Todas têm café da manhã incluso, amenities da casa e uma varanda — ou um jardim — para chamar de seu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stay-bar">
+  <div class="stay-bar-inner">
+    <div class="filters" role="group" aria-label="Filtrar acomodações por categoria">
+      <button type="button" class="filter is-active" data-filter="Todas">Todas</button>
+      <button type="button" class="filter" data-filter="Suítes">Suítes</button>
+      <button type="button" class="filter" data-filter="Villas">Villas</button>
+      <button type="button" class="filter" data-filter="Casas">Casas</button>
+    </div>
+    <span class="stay-count"><b id="stayCount">06</b> <span id="stayCountLabel">acomodações</span></span>
+  </div>
+</div>
+
+<section class="stays-section">
+  <div class="container">
+    <div class="stays-grid" id="staysGrid">
+
+      <a class="stay-item" href="acomodacao.html?item=jardim" data-cat="Suítes">
+        <div class="stay-media">
+          <img src="../assets/quarto-1.jpg" alt="Suíte Jardim" loading="lazy">
+          <span class="stay-tag">Suíte</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Suíte Jardim</h3>
+            <p>42 m² · 2 hóspedes · jardim privativo</p>
+            <span class="stay-price">a partir de R$ 1.850 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="stay-item" href="acomodacao.html?item=mar" data-cat="Suítes">
+        <div class="stay-media">
+          <img src="../assets/quarto-2.jpg" alt="Suíte Mar" loading="lazy">
+          <span class="stay-tag">Suíte</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Suíte Mar</h3>
+            <p>55 m² · 2 hóspedes · varanda com vista</p>
+            <span class="stay-price">a partir de R$ 2.300 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="stay-item" href="acomodacao.html?item=piscina" data-cat="Villas">
+        <div class="stay-media">
+          <img src="../assets/villa-piscina.jpg" alt="Villa Piscina" loading="lazy">
+          <span class="stay-tag">Villa</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Villa Piscina</h3>
+            <p>90 m² · 4 hóspedes · piscina privativa</p>
+            <span class="stay-price">a partir de R$ 3.900 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="stay-item" href="acomodacao.html?item=mata" data-cat="Casas">
+        <div class="stay-media">
+          <img src="../assets/quarto-7.jpg" alt="Casa da Mata" loading="lazy">
+          <span class="stay-tag">Casa</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Casa da Mata</h3>
+            <p>120 m² · 6 hóspedes · 3 suítes</p>
+            <span class="stay-price">a partir de R$ 5.200 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="stay-item" href="acomodacao.html?item=atelie" data-cat="Suítes">
+        <div class="stay-media">
+          <img src="../assets/quarto-5.jpg" alt="Suíte Ateliê" loading="lazy">
+          <span class="stay-tag">Suíte</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Suíte Ateliê</h3>
+            <p>38 m² · 1 hóspede · jardim interno</p>
+            <span class="stay-price">a partir de R$ 1.650 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="stay-item" href="acomodacao.html?item=horizonte" data-cat="Villas">
+        <div class="stay-media">
+          <img src="../assets/quarto-4.jpg" alt="Villa Horizonte" loading="lazy">
+          <span class="stay-tag">Villa</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3>Villa Horizonte</h3>
+            <p>85 m² · 4 hóspedes · borda infinita</p>
+            <span class="stay-price">a partir de R$ 3.600 / noite</span>
+          </div>
+          <span class="stay-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="stay-empty" id="stayEmpty">
+      <h3>Nenhuma acomodação nesta categoria.</h3>
+      <p>Fale com a nossa equipe: temos outras opções e podemos encontrar a casa certa para você.</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:60px;padding-top:26px;border-top:1px solid var(--line)">
+      <p style="font-size:.78rem;max-width:52ch">Valores de referência para baixa temporada, com café da manhã incluso. Consulte condições para feriados e pacotes de longa estadia.</p>
+      <a href="contato.html" class="link-arrow">Consultar disponibilidade <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-sun" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="18" cy="15" r="6"/><path d="M18 3v4M18 23v4M6 15h4M26 15h4M9.5 6.5l2.8 2.8M23.7 20.7l2.8 2.8M26.5 6.5l-2.8 2.8M12.3 20.7l-2.8 2.8"/><path d="M4 31h28"/></svg></span>
+        <span class="brand-name">casa nativa<small>trancoso · bahia</small></span>
+      </a>
+      <p>Uma casa à beira-mar para quem entende que descansar também é uma forma de viajar.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Navegar</span>
+      <a href="index.html">Início</a>
+      <a href="a-casa.html">A Casa</a>
+      <a href="acomodacoes.html">Acomodações</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Onde estamos</span>
+      <p>Estrada da Praia dos Nativos, 000<br>Trancoso · Porto Seguro — BA</p>
+      <p>+55 73 99999-9999<br>oi@casanativa.com.br</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">Horários</span>
+      <p>Check-in 14h · Check-out 12h</p>
+      <p>Recepção por WhatsApp<br>todos os dias, 8h às 21h</p>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Casa Nativa. Todos os direitos reservados.</p>
+    <p>Projeto demonstrativo · imagens ilustrativas</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
