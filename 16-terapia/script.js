@@ -45,9 +45,17 @@
   /* ---------- Header ---------- */
   const header = document.getElementById("header");
   if (header) {
-    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+    const syncHeaderOffset = () => {
+      const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+      document.documentElement.style.setProperty("--header-bottom", `${bottom}px`);
+    };
+    const onScroll = () => {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+      syncHeaderOffset();
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", syncHeaderOffset);
   }
 
   /* ---------- Menu mobile ---------- */
