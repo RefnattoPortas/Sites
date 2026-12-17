@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Painel · Caroline Belo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="login-view" id="setupView" hidden>
+  <div class="login-card">
+    <a class="admin-brand" href="../index.html">
+      <span class="admin-mark">CB</span>
+      <span>Caroline Belo<small>terapeuta integrativa</small></span>
+    </a>
+    <p class="admin-eyebrow">Área restrita</p>
+    <h1>Painel ainda não configurado</h1>
+    <p class="admin-lead">Preencha <code>config.js</code> com a URL e a chave pública do Supabase para ativar o formulário e o painel.</p>
+    <p class="admin-note">A chave <strong>service_role</strong> nunca deve ser colocada no site.</p>
+  </div>
+</div>
+
+<div class="login-view" id="loginView">
+  <form class="login-card" id="loginForm" novalidate>
+    <a class="admin-brand" href="../index.html">
+      <span class="admin-mark">CB</span>
+      <span>Caroline Belo<small>terapeuta integrativa</small></span>
+    </a>
+    <p class="admin-eyebrow">Área restrita</p>
+    <h1>Painel da Caroline</h1>
+    <p class="admin-lead">Entre para ver os contatos recebidos e autorizar os recados que podem aparecer no site.</p>
+
+    <label class="field">E-mail
+      <input id="loginEmail" type="email" autocomplete="username" required>
+    </label>
+    <label class="field">Senha
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+    </label>
+
+    <p class="admin-note" id="loginNote" role="status" aria-live="polite"></p>
+    <button class="admin-primary" id="loginBtn" type="submit">Entrar</button>
+    <p class="admin-hint">Acesso exclusivo da terapeuta. A sessão é protegida pelo Supabase.</p>
+  </form>
+</div>
+
+<div id="appView" hidden>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <a class="admin-brand" href="../index.html">
+        <span class="admin-mark">CB</span>
+        <span>Caroline Belo<small>terapeuta integrativa</small></span>
+      </a>
+      <div class="admin-user">
+        <span id="adminEmail"></span>
+        <button class="admin-logout" id="logoutBtn" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="admin-title">
+        <p class="admin-eyebrow">Painel</p>
+        <h1>Contatos e recados</h1>
+        <p>Veja quem procurou atendimento, acompanhe os retornos e aprove os depoimentos antes de publicar.</p>
+      </div>
+
+      <section class="admin-stats" aria-label="Resumo">
+        <article class="stat"><span>Contatos</span><strong id="statContacts">0</strong><small>Total recebido</small></article>
+        <article class="stat"><span>Novos</span><strong id="statNew">0</strong><small>Ainda não lidos</small></article>
+        <article class="stat"><span>Depoimentos</span><strong id="statTestimonials">0</strong><small>Total recebido</small></article>
+        <article class="stat"><span>Aguardando</span><strong id="statPending">0</strong><small>Para aprovar</small></article>
+      </section>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button class="admin-tab active" type="button" role="tab" id="tabContacts" aria-controls="contactsPanel" data-tab="contacts" aria-selected="true">Contatos <span id="contactsCount">0</span></button>
+        <button class="admin-tab" type="button" role="tab" id="tabTestimonials" aria-controls="testimonialsPanel" data-tab="testimonials" aria-selected="false">Depoimentos <span id="testimonialsCount">0</span></button>
+      </nav>
+
+      <section class="admin-panel" id="contactsPanel" role="tabpanel" aria-labelledby="tabContacts">
+        <div class="admin-toolbar">
+          <div>
+            <h2>Contatos</h2>
+            <p>Mensagens enviadas pelo formulário do site.</p>
+          </div>
+          <button class="admin-secondary" id="exportContacts" type="button">Baixar CSV</button>
+        </div>
+        <div class="admin-list" id="contactsList">
+          <p class="admin-empty">Carregando contatos...</p>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="testimonialsPanel" role="tabpanel" aria-labelledby="tabTestimonials" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <h2>Depoimentos</h2>
+            <p>Só os aprovados aparecem em “Recados de quem já passou por aqui”.</p>
+          </div>
+          <button class="admin-secondary" id="exportTestimonials" type="button">Baixar CSV</button>
+        </div>
+        <div class="admin-list" id="testimonialsList">
+          <p class="admin-empty">Carregando depoimentos...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

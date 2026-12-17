@@ -1,36 +1,74 @@
-// 10 · TERAPIA — Caroline Belo
+// 16 · TERAPIA — Caroline Belo
 (function () {
   "use strict";
 
-  /* Número do WhatsApp: DDI + DDD + número, apenas dígitos */
-  const WHATSAPP = "5519997671134";
+  const cfg = window.TERAPIA_CONFIG || {};
+  const WHATSAPP = String(cfg.whatsapp || "5519997671134").replace(/\D/g, "");
+  const supabaseUrl = String(cfg.supabaseUrl || "").trim();
+  const supabaseAnonKey = String(cfg.supabaseAnonKey || "").trim();
+  const hasSupabase = Boolean(
+    supabaseUrl &&
+    supabaseAnonKey &&
+    window.supabase &&
+    typeof window.supabase.createClient === "function"
+  );
+  const db = hasSupabase
+    ? window.supabase.createClient(supabaseUrl, supabaseAnonKey, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      })
+    : null;
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+
+  const setBusy = (button, busy, label) => {
+    if (!button) return;
+    if (busy) {
+      button.dataset.originalHtml = button.innerHTML;
+      button.textContent = label;
+      button.disabled = true;
+    } else {
+      if (button.dataset.originalHtml) button.innerHTML = button.dataset.originalHtml;
+      button.disabled = false;
+    }
+  };
+
+  const setNote = (element, message, type) => {
+    if (!element) return;
+    element.textContent = message;
+    element.classList.remove("success", "error");
+    if (type) element.classList.add(type);
+  };
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
   /* ---------- Header ---------- */
   const header = document.getElementById("header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   /* ---------- Menu mobile ---------- */
   const menuBtn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
-  const closeMenu = () => {
-    menuBtn.classList.remove("open");
-    nav.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  };
-  menuBtn.addEventListener("click", () => {
-    const open = !nav.classList.contains("open");
-    menuBtn.classList.toggle("open", open);
-    nav.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
-  });
-  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  if (menuBtn && nav) {
+    const closeMenu = () => {
+      menuBtn.classList.remove("open");
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+    menuBtn.addEventListener("click", () => {
+      const open = !nav.classList.contains("open");
+      menuBtn.classList.toggle("open", open);
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  }
 
   /* ---------- FAQ: mantém apenas uma aberta ---------- */
   const faqItems = document.querySelectorAll(".faq-item");
@@ -62,16 +100,112 @@
     reveals.forEach((el) => el.classList.add("visible"));
   }
 
-  /* ---------- Depoimentos: carrossel lateral ---------- */
+  /* ---------- Depoimentos ---------- */
   const track = document.getElementById("storiesTrack");
-  if (track) {
+  let carouselReady = false;
+
+  const initialOf = (name) => {
+    const match = String(name || "").trim().match(/[A-Za-zÀ-ÿ0-9]/);
+    return match ? match[0].toUpperCase() : "•";
+  };
+
+  const createStoryCard = (item) => {
+    const article = document.createElement("article");
+    article.className = "story";
+
+    const head = document.createElement("div");
+    head.className = "story-head";
+
+    const avatar = document.createElement("span");
+    avatar.className = "story-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = initialOf(item.display_name);
+
+    const who = document.createElement("div");
+    who.className = "story-who";
+    const strong = document.createElement("strong");
+    strong.textContent = item.display_name;
+    const small = document.createElement("small");
+    small.textContent = item.service;
+    who.append(strong, small);
+
+    const quote = document.createElement("span");
+    quote.className = "story-quote";
+    quote.setAttribute("aria-hidden", "true");
+    quote.textContent = "“";
+
+    head.append(avatar, who, quote);
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const tag = document.createElement("span");
+    tag.className = "story-tag";
+    tag.textContent = item.age ? `${item.age} anos · ${item.service}` : item.service;
+
+    article.append(head, message, tag);
+    return article;
+  };
+
+  function openStoryModal() {
+    const modal = document.getElementById("storyModal");
+    if (!modal) return;
+    openStoryModal.lastFocused = document.activeElement;
+    const note = document.getElementById("storyNote");
+    if (note) {
+      note.textContent = "Seu recado não aparece imediatamente. Ele passa pela aprovação antes de ser publicado.";
+      note.classList.remove("success", "error");
+    }
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    const first = modal.querySelector(
+      "#storyForm input:not([type=hidden]):not([tabindex='-1']), #storyForm select, #storyForm textarea"
+    );
+    window.setTimeout(() => {
+      if (first) first.focus();
+    }, 40);
+  }
+
+  function closeStoryModal() {
+    const modal = document.getElementById("storyModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    const last = openStoryModal.lastFocused;
+    if (last && typeof last.focus === "function") last.focus();
+  }
+
+  const createEmptyStory = () => {
+    const article = document.createElement("article");
+    article.className = "story story-empty";
+    const title = document.createElement("h3");
+    title.textContent = "Os recados aparecerão aqui.";
+    const text = document.createElement("p");
+    text.textContent = "Assim que a Caroline aprovar os primeiros relatos, eles ficam disponíveis neste espaço.";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Deixar o primeiro recado";
+    button.addEventListener("click", openStoryModal);
+    article.append(title, text, button);
+    return article;
+  };
+
+  const initCarousel = () => {
+    if (!track || carouselReady) return;
+    carouselReady = true;
+
     const cards = Array.from(track.querySelectorAll(".story"));
     const prevBtn = document.getElementById("storiesPrev");
     const nextBtn = document.getElementById("storiesNext");
     const progressBar = document.getElementById("storiesProgress");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Entrada em cascata, como mensagens chegando */
+    if (!cards.length) {
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+
     if ("IntersectionObserver" in window && !reduceMotion.matches) {
       track.classList.add("armed");
       const storyObserver = new IntersectionObserver(
@@ -107,6 +241,7 @@
     };
 
     const go = (dir) => {
+      if (!cards.length) return;
       if (dir > 0 && track.scrollLeft >= maxScroll() - 4) {
         track.scrollTo({ left: 0, behavior: behavior() });
         return;
@@ -132,18 +267,17 @@
     if (prevBtn) prevBtn.addEventListener("click", () => go(-1));
     if (nextBtn) nextBtn.addEventListener("click", () => go(1));
 
-    track.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
+    track.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
         go(1);
       }
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
         go(-1);
       }
     });
 
-    /* Avanço automático, pausado ao interagir e fora de vista */
     let timer = null;
     let isVisible = false;
     const stopAuto = () => {
@@ -162,11 +296,11 @@
       }
       timer = window.setInterval(() => go(1), 8000);
     };
-    ["pointerenter", "focusin", "touchstart"].forEach((evt) =>
-      track.addEventListener(evt, stopAuto, { passive: true })
+    ["pointerenter", "focusin", "touchstart"].forEach((event) =>
+      track.addEventListener(event, stopAuto, { passive: true })
     );
-    ["pointerleave", "focusout"].forEach((evt) =>
-      track.addEventListener(evt, startAuto)
+    ["pointerleave", "focusout"].forEach((event) =>
+      track.addEventListener(event, startAuto)
     );
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopAuto();
@@ -191,33 +325,192 @@
     }
 
     updateCarousel();
+  };
+
+  const renderStories = (items) => {
+    if (!track) return;
+    track.innerHTML = "";
+    if (!items.length) {
+      track.append(createEmptyStory());
+    } else {
+      items.forEach((item) => track.append(createStoryCard(item)));
+    }
+    initCarousel();
+  };
+
+  const loadStories = async () => {
+    if (!track) return;
+    if (!db) {
+      renderStories([]);
+      return;
+    }
+    const { data, error } = await db
+      .from("public_testimonials")
+      .select("id, display_name, age, service, message, approved_at")
+      .order("approved_at", { ascending: false })
+      .limit(30);
+    if (error) {
+      console.warn("Depoimentos:", error.message);
+      renderStories([]);
+      return;
+    }
+    renderStories(data || []);
+  };
+
+  const storyOpen = document.getElementById("storyOpen");
+  if (storyOpen) storyOpen.addEventListener("click", openStoryModal);
+
+  const storyModal = document.getElementById("storyModal");
+  if (storyModal) {
+    storyModal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-story]")) closeStoryModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !storyModal.hidden) closeStoryModal();
+      if (event.key !== "Tab" || storyModal.hidden) return;
+      const focusables = Array.from(
+        storyModal.querySelectorAll("button, input:not([type=hidden]), select, textarea, a[href]")
+      ).filter((el) => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 
-  /* ---------- Formulário → WhatsApp ---------- */
+  const storyForm = document.getElementById("storyForm");
+  const storyNote = document.getElementById("storyNote");
+  if (storyForm) {
+    storyForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setNote(storyNote, "", "");
+
+      if (!storyForm.checkValidity()) {
+        storyForm.reportValidity();
+        return;
+      }
+
+      const data = new FormData(storyForm);
+      if (String(data.get("website") || "").trim()) return;
+
+      const payload = {
+        display_name: String(data.get("display_name") || "").trim(),
+        age: data.get("age") ? Number(data.get("age")) : null,
+        service: String(data.get("service") || "").trim(),
+        message: String(data.get("message") || "").trim(),
+        contact: String(data.get("contact") || "").trim(),
+        consent: data.get("consent") === "on"
+      };
+
+      if (!payload.consent) {
+        setNote(storyNote, "É necessário autorizar a publicação para enviar o recado.", "error");
+        return;
+      }
+
+      if (!hasSupabase) {
+        setNote(storyNote, "O envio de recados ainda não está configurado. Fale com a Caroline pelo WhatsApp.", "error");
+        return;
+      }
+
+      const button = storyForm.querySelector('button[type="submit"]');
+      setBusy(button, true, "Enviando...");
+      const { error } = await db.from("testimonial_submissions").insert(payload);
+      setBusy(button, false);
+
+      if (error) {
+        console.error(error);
+        setNote(storyNote, "Não foi possível enviar agora. Tente novamente em instantes ou fale pelo WhatsApp.", "error");
+        return;
+      }
+
+      storyForm.reset();
+      setNote(storyNote, "Recado recebido! Ele será publicado somente depois da aprovação da Caroline.", "success");
+      window.setTimeout(closeStoryModal, 3800);
+    });
+  }
+
+  loadStories();
+
+  /* ---------- Formulário → contato + WhatsApp ---------- */
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setNote(note, "", "");
 
-    const data = new FormData(form);
-    const message = [
-      "Olá, Caroline! Vim pelo site e gostaria de conversar.",
-      "",
-      `*Nome:* ${data.get("nome")}`,
-      `*WhatsApp:* ${data.get("whatsapp")}`,
-      `*E-mail:* ${data.get("email")}`,
-      `*Assunto:* ${data.get("assunto")}`,
-      "",
-      `*Mensagem:* ${data.get("mensagem") || "—"}`,
-    ].join("\n");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-    note.textContent = "Tudo certo! Se o WhatsApp não abriu, verifique o bloqueador de pop-ups.";
-    note.classList.add("success");
-  });
+      const data = new FormData(form);
+      if (String(data.get("website") || "").trim()) return;
+
+      const nome = String(data.get("nome") || "").trim();
+      const whatsapp = String(data.get("whatsapp") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const assunto = String(data.get("assunto") || "").trim();
+      const mensagem = String(data.get("mensagem") || "").trim();
+
+      const message = [
+        "Olá, Caroline! Vim pelo site e gostaria de conversar.",
+        "",
+        `*Nome:* ${nome}`,
+        `*WhatsApp:* ${whatsapp}`,
+        `*E-mail:* ${email}`,
+        `*Assunto:* ${assunto}`,
+        "",
+        `*Mensagem:* ${mensagem || "—"}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+      const button = form.querySelector('button[type="submit"]');
+
+      setBusy(button, true, "Enviando...");
+      let saved = false;
+
+      if (hasSupabase) {
+        const { error } = await db.from("contact_requests").insert({
+          name: nome,
+          whatsapp,
+          email,
+          subject: assunto,
+          message: mensagem || null,
+          source: "site"
+        });
+        if (error) console.warn("Contato não registrado:", error.message);
+        else saved = true;
+      }
+
+      setBusy(button, false);
+
+      const popup = window.open(waUrl, "_blank", "noopener");
+      if (!popup) {
+        setNote(note, "O navegador bloqueou o WhatsApp. Use o link para abrir: ", saved ? "success" : "");
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Abrir WhatsApp";
+        note.append(link);
+        return;
+      }
+
+      setNote(
+        note,
+        saved
+          ? "Recebido! Abrimos o WhatsApp com sua mensagem."
+          : "Abrimos o WhatsApp com sua mensagem.",
+        "success"
+      );
+    });
+  }
 })();
