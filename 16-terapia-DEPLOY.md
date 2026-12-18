@@ -102,11 +102,14 @@ O `trailingSlash: true` do `vercel.json` é importante: o painel usa caminhos re
 
 ## 8. Manter o Supabase Free ativo (sem custo)
 
-O plano Free do Supabase pode pausar o projeto após **7 dias de pouca atividade**; se o projeto pausar, os dados ficam preservados e ele pode ser restaurado no Dashboard. Para um site que pode ficar dias sem visitas, o repositório inclui o workflow `.github/workflows/keep-supabase.yml`, que faz uma consulta leve à view pública a cada 12 horas.
+O plano Free do Supabase pode pausar o projeto após **7 dias de pouca atividade**; se o projeto pausar, os dados ficam preservados. Para um site que pode ficar dias sem visitas, o repositório inclui o workflow `.github/workflows/keep-supabase.yml`, que faz uma consulta leve à view pública a cada 12 horas e, se o projeto estiver pausado, tenta restaurá-lo automaticamente pela Management API do Supabase.
 
 1. No GitHub, abra **Settings > Secrets and variables > Actions**.
-2. Crie os secrets `SUPABASE_URL` (ex.: `https://SEU-PROJETO.supabase.co`) e `SUPABASE_ANON_KEY` (a mesma chave pública do `config.js`).
-3. O workflow roda sozinho a cada 12 horas; também pode ser executado manualmente em **Actions > Manter Supabase ativo > Run workflow**. Enquanto os secrets não existirem, ele apenas ignora a execução sem falhar.
+2. Crie os secrets obrigatórios `SUPABASE_URL` (ex.: `https://SEU-PROJETO.supabase.co`) e `SUPABASE_ANON_KEY` (a mesma chave pública do `config.js`).
+3. Para ativar a **restauração automática**, crie também o secret `SUPABASE_ACCESS_TOKEN` com um Personal Access Token do Supabase. Use um token fine-grained (recomendado) limitado a este projeto, com as permissões `project_admin_read` e `project_admin_write`, e defina uma validade que você consiga renovar. Opcionalmente, defina `SUPABASE_PROJECT_REF` (se vazio, o workflow extrai o ref de `SUPABASE_URL`).
+4. O workflow roda sozinho a cada 12 horas; também pode ser executado manualmente em **Actions > Manter Supabase ativo > Run workflow**. Enquanto `SUPABASE_URL`/`SUPABASE_ANON_KEY` não existirem, ele apenas ignora a execução sem falhar.
+
+Sem o `SUPABASE_ACCESS_TOKEN`, o workflow apenas faz o ping; se o projeto pausar, ele falha avisando para restaurar no Dashboard. Com o token, ele consulta `GET /v1/projects/{ref}`, chama `POST /v1/projects/{ref}/restore` quando o status é `INACTIVE` e aguarda até `ACTIVE_HEALTHY`. O token é usado somente no GitHub Actions: **nunca** coloque esse token no `config.js` ou no site.
 
 Observações: o GitHub pode desativar workflows agendados após 60 dias sem atividade no repositório; nesse caso, reative na aba **Actions** ou use um serviço gratuito de cron (ex.: cron-job.org) chamando o mesmo endpoint com os headers `apikey` e `Authorization`. Se o projeto pausar mesmo assim, basta clicar em **Resume project** no Dashboard do Supabase. Para eliminar de vez a dependência de ping sem pagar mensalidade, seria necessário migrar o backend para outra plataforma (ex.: Cloudflare D1/Worker), o que exige reescrever a integração e o login do painel.
 
