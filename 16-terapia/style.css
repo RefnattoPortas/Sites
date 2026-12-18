@@ -95,8 +95,8 @@ em{font-style:italic;color:var(--sand)}
 .about-media{position:relative;min-height:520px}
 .about-frame{width:90%;height:440px;overflow:hidden;background:var(--night)}
 .about-frame img{width:100%;height:100%;object-fit:cover}
-.about-small{position:absolute;right:0;bottom:0;width:46%;height:190px;border:8px solid #3B2113}
-.about-small img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.about-small{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:4/5;border:8px solid #3B2113}
+.about-small img{width:100%;height:100%;object-fit:cover;object-position:center}
 .about-badge{position:absolute;left:-16px;top:36px;background:var(--sand);color:var(--night);padding:13px 16px}
 .about-badge span{display:block;font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .about-badge strong{font-family:var(--serif);font-size:.8rem;font-weight:400}
