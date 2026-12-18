@@ -1,0 +1,31 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    # A cada 12 horas (UTC) para evitar a pausa por inatividade do plano Free.
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar view pública
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Secrets SUPABASE_URL e SUPABASE_ANON_KEY não configurados; pulando ping."
+            exit 0
+          fi
+
+          curl --fail --silent --show-error \
+            "${SUPABASE_URL%/}/rest/v1/public_testimonials?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+
+          echo "Ping concluído."

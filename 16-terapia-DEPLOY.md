@@ -100,7 +100,17 @@ O `trailingSlash: true` do `vercel.json` é importante: o painel usa caminhos re
 4. **Depoimentos**: vê os recados pendentes, aprova ou rejeita, e baixa CSV. Só os aprovados aparecem no site.
 5. **Sair** encerra a sessão naquele navegador.
 
-## 8. O que ainda depende de você
+## 8. Manter o Supabase Free ativo (sem custo)
+
+O plano Free do Supabase pode pausar o projeto após **7 dias de pouca atividade**; se o projeto pausar, os dados ficam preservados e ele pode ser restaurado no Dashboard. Para um site que pode ficar dias sem visitas, o repositório inclui o workflow `.github/workflows/keep-supabase.yml`, que faz uma consulta leve à view pública a cada 12 horas.
+
+1. No GitHub, abra **Settings > Secrets and variables > Actions**.
+2. Crie os secrets `SUPABASE_URL` (ex.: `https://SEU-PROJETO.supabase.co`) e `SUPABASE_ANON_KEY` (a mesma chave pública do `config.js`).
+3. O workflow roda sozinho a cada 12 horas; também pode ser executado manualmente em **Actions > Manter Supabase ativo > Run workflow**. Enquanto os secrets não existirem, ele apenas ignora a execução sem falhar.
+
+Observações: o GitHub pode desativar workflows agendados após 60 dias sem atividade no repositório; nesse caso, reative na aba **Actions** ou use um serviço gratuito de cron (ex.: cron-job.org) chamando o mesmo endpoint com os headers `apikey` e `Authorization`. Se o projeto pausar mesmo assim, basta clicar em **Resume project** no Dashboard do Supabase. Para eliminar de vez a dependência de ping sem pagar mensalidade, seria necessário migrar o backend para outra plataforma (ex.: Cloudflare D1/Worker), o que exige reescrever a integração e o login do painel.
+
+## 9. O que ainda depende de você
 
 - Criar o projeto Supabase e rodar o SQL.
 - Preencher `config.js` com URL + anon key.
