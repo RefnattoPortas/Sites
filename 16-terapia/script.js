@@ -39,6 +39,30 @@
     if (type) element.classList.add(type);
   };
 
+  let toastTimer = null;
+  const showToast = (title, message, type = "success") => {
+    const toast = document.getElementById("contactToast");
+    if (!toast) return;
+    toast.replaceChildren();
+    const icon = document.createElement("span");
+    icon.className = "toast-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = type === "warn" ? "!" : "✓";
+    const copy = document.createElement("span");
+    copy.className = "toast-copy";
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    const detail = document.createElement("span");
+    detail.textContent = message;
+    copy.append(strong, detail);
+    toast.append(icon, copy);
+    toast.className = `site-toast show ${type}`;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.classList.remove("show");
+    }, 6500);
+  };
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
@@ -439,6 +463,7 @@
 
       storyForm.reset();
       setNote(storyNote, "Recado recebido! Ele será publicado somente depois da aprovação da Caroline.", "success");
+      showToast("Recado enviado!", "Ele será publicado somente depois da aprovação da Caroline.");
       window.setTimeout(closeStoryModal, 3800);
     });
   }
@@ -512,22 +537,39 @@
       setBusy(button, false);
 
       if (!waWindow) {
-        setNote(note, "O navegador bloqueou o WhatsApp. Use o link para abrir: ", saved ? "success" : "");
+        setNote(
+          note,
+          saved
+            ? "Mensagem registrada! O navegador bloqueou o WhatsApp. Use o link para abrir: "
+            : "O navegador bloqueou o WhatsApp. Use o link para abrir: ",
+          saved ? "success" : "error"
+        );
         const link = document.createElement("a");
         link.href = waUrl;
         link.target = "_blank";
         link.rel = "noopener";
         link.textContent = "Abrir WhatsApp";
         note.append(link);
+        showToast(
+          saved ? "Mensagem registrada!" : "Falta abrir o WhatsApp",
+          "O navegador bloqueou a janela. Use o link abaixo para concluir.",
+          "warn"
+        );
         return;
       }
 
       setNote(
         note,
         saved
-          ? "Recebido! Abrimos o WhatsApp com sua mensagem."
-          : "Abrimos o WhatsApp com sua mensagem.",
+          ? "Mensagem enviada! Registramos seu contato e abrimos o WhatsApp."
+          : "Mensagem enviada! Abrimos o WhatsApp com sua mensagem.",
         "success"
+      );
+      showToast(
+        "Mensagem enviada!",
+        saved
+          ? "Seu contato foi registrado e o WhatsApp abriu com seu texto."
+          : "O WhatsApp foi aberto com seu texto. Se a aba não apareceu, verifique o bloqueador de pop-ups."
       );
     });
   }
