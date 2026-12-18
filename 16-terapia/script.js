@@ -483,25 +483,35 @@
       const button = form.querySelector('button[type="submit"]');
 
       setBusy(button, true, "Enviando...");
-      let saved = false;
+      const pendingSave = hasSupabase
+        ? db.from("contact_requests").insert({
+            name: nome,
+            whatsapp,
+            email,
+            subject: assunto,
+            message: mensagem || null,
+            source: "site"
+          })
+        : null;
 
-      if (hasSupabase) {
-        const { error } = await db.from("contact_requests").insert({
-          name: nome,
-          whatsapp,
-          email,
-          subject: assunto,
-          message: mensagem || null,
-          source: "site"
-        });
-        if (error) console.warn("Contato não registrado:", error.message);
-        else saved = true;
+      /* Abre o WhatsApp ainda dentro do clique para evitar bloqueador de pop-up. */
+      const waWindow = window.open(waUrl, "_blank");
+      if (waWindow) waWindow.opener = null;
+
+      let saved = false;
+      if (pendingSave) {
+        try {
+          const { error } = await pendingSave;
+          if (error) console.warn("Contato não registrado:", error.message);
+          else saved = true;
+        } catch (err) {
+          console.warn("Contato não registrado:", err);
+        }
       }
 
       setBusy(button, false);
 
-      const popup = window.open(waUrl, "_blank", "noopener");
-      if (!popup) {
+      if (!waWindow) {
         setNote(note, "O navegador bloqueou o WhatsApp. Use o link para abrir: ", saved ? "success" : "");
         const link = document.createElement("a");
         link.href = waUrl;
